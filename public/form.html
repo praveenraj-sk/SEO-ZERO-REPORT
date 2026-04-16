@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Zero — Extract Data</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/form.css">
+</head>
+<body>
+<div class="form-page">
+  <div class="form-container">
+    <div class="form-header">
+      <div>
+        <h1>SEO Zero</h1>
+        <p class="form-subtitle">Extract & Store Domain Data</p>
+      </div>
+      <div class="header-actions">
+        <a href="/report" class="nav-link">Generate Report</a>
+        <a href="#" id="fillDummy" class="fill-dummy-link">Fill Test Data</a>
+      </div>
+    </div>
+
+    <form id="extractForm">
+      <label class="form-label required">Service / Category</label>
+      <input class="form-input" type="text" name="service" placeholder="e.g. school, preschool, dog training" required>
+
+      <label class="form-label required">Location</label>
+      <input class="form-input" type="text" name="location" placeholder="e.g. chennai, sholinganallur" required>
+
+      <div class="domain-section">
+        <div class="domain-section-header">
+          <label class="form-label" style="margin-bottom:0">Domains to Extract</label>
+          <button type="button" class="add-domain-btn" id="addDomainBtn">+ Add More</button>
+        </div>
+        <p class="domain-hint">Enter one or more domains. Each domain is extracted independently.</p>
+        <div id="domainList">
+          <div class="domain-row">
+            <div class="domain-row-top">
+              <input class="form-input domain-input" type="text" name="domain_1" placeholder="e.g. aachiglobalschool.com" required>
+              <input class="form-input business-name-input" type="text" placeholder="Business name">
+              <label class="competitor-toggle" title="Mark as competitor — skips On-Page analysis">
+                <input type="checkbox" class="competitor-check">
+                <span>Competitor</span>
+              </label>
+              <span class="url-toggle" title="Specify pages to analyze instead of full site crawl">+ URLs</span>
+              <span class="maps-toggle" title="Paste Google Maps share link for accurate GBP data">+ Maps</span>
+              <span class="remove-domain" title="Remove">&times;</span>
+            </div>
+            <div class="url-section">
+              <textarea class="url-input" placeholder="https://domain.com/page1&#10;https://domain.com/page2&#10;(one URL per line — leave empty to crawl full site)"></textarea>
+            </div>
+            <div class="maps-section">
+              <input class="maps-input" type="text" placeholder="https://share.google/... or https://maps.app.goo.gl/...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="form-submit" id="submitBtn">Extract & Store Data</button>
+    </form>
+
+    <!-- Progress Panel -->
+    <div class="progress-panel" id="progressPanel">
+      <div class="progress-title">Extraction Progress</div>
+      <div class="progress-domain-label" id="progressDomainLabel"></div>
+      <ul class="step-list" id="stepList"></ul>
+      <div class="progress-error" id="progressError" style="display:none;"></div>
+      <div class="progress-success" id="progressSuccess" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Override Confirmation Modal -->
+<div class="modal-overlay" id="overrideModal" style="display:none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title">Existing Data Found</span>
+      <span class="modal-close" id="overrideModalClose">&times;</span>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">
+      The following domains already have data stored. Choose what to do for each:
+    </p>
+    <div id="overrideList"></div>
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="form-submit" id="overrideConfirmBtn" style="margin-top:0;">Proceed</button>
+      <button class="form-submit" id="overrideCancelBtn" style="margin-top:0;background:var(--bg-tertiary);color:var(--text-primary);">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/extract.js"></script>
+</body>
+</html>

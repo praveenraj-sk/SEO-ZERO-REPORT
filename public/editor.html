@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Zero — Report Editor</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/editor.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">SEO Zero</div>
+    <div class="topbar-status" id="statusText">Click any element to edit text</div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-secondary" onclick="handleUndo()">Undo</button>
+    <button class="btn btn-secondary" onclick="handleRedo()">Redo</button>
+    <button class="btn btn-primary" id="generateBtn" onclick="handleGeneratePDF()">Generate PDF</button>
+  </div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+
+  <!-- Mode toggle -->
+  <div class="toolbar-group">
+    <span class="toolbar-label">Mode</span>
+    <button class="toolbar-btn active" id="btnTextMode" onclick="setMode('text')" title="Edit existing text">&#9998; Text</button>
+    <button class="toolbar-btn"        id="btnAddMode"  onclick="setMode('add')"  title="Add & move new elements freely">&#10021; Add</button>
+  </div>
+
+  <!-- Text formatting (text mode) -->
+  <div class="toolbar-group text-mode-tools">
+    <span class="toolbar-label">Text</span>
+    <button class="toolbar-btn" onclick="execCmd('bold')"          title="Bold"><b>B</b></button>
+    <button class="toolbar-btn" onclick="execCmd('italic')"        title="Italic"><i>I</i></button>
+    <button class="toolbar-btn" onclick="execCmd('underline')"     title="Underline"><u>U</u></button>
+    <button class="toolbar-btn" onclick="execCmd('strikeThrough')" title="Strikethrough"><s>S</s></button>
+  </div>
+
+  <div class="toolbar-group text-mode-tools">
+    <span class="toolbar-label">Size</span>
+    <select class="font-size-select" id="fontSizeSelect" onchange="changeFontSize(this.value)">
+      <option value="">—</option>
+      <option value="10px">10</option><option value="12px">12</option>
+      <option value="13px">13</option><option value="14px">14</option>
+      <option value="16px">16</option><option value="18px">18</option>
+      <option value="20px">20</option><option value="24px">24</option>
+      <option value="28px">28</option><option value="32px">32</option>
+      <option value="36px">36</option><option value="48px">48</option>
+    </select>
+  </div>
+
+  <div class="toolbar-group text-mode-tools">
+    <span class="toolbar-label">Color</span>
+    <input type="color" class="color-input" id="textColor" value="#333333" onchange="changeTextColor(this.value)" title="Text Color">
+    <input type="color" class="color-input" id="bgColor"   value="#ffffff" onchange="changeBgColor(this.value)"  title="Background Color">
+  </div>
+
+  <div class="toolbar-group text-mode-tools">
+    <span class="toolbar-label">Align</span>
+    <button class="toolbar-btn" onclick="execCmd('justifyLeft')"   title="Left">&#8676;</button>
+    <button class="toolbar-btn" onclick="execCmd('justifyCenter')" title="Center">&#8596;</button>
+    <button class="toolbar-btn" onclick="execCmd('justifyRight')"  title="Right">&#8677;</button>
+  </div>
+
+  <div class="toolbar-group text-mode-tools">
+    <span class="toolbar-label">Section</span>
+    <button class="toolbar-btn" onclick="deleteSelected()" title="Delete Selected" style="color:var(--error);">&#10005;</button>
+  </div>
+
+  <!-- Add-mode tools -->
+  <div class="toolbar-group add-mode-tools" style="display:none;">
+    <span class="toolbar-label">Insert</span>
+    <button class="toolbar-btn" onclick="overlayAddText()"  title="Add Text Box">T+</button>
+    <button class="toolbar-btn" onclick="openImageModal()"  title="Add Image">&#128247;</button>
+    <button class="toolbar-btn" onclick="overlayAddRect()"  title="Add Shape">&#9645;</button>
+  </div>
+
+  <div class="toolbar-group add-mode-tools" id="addObjectTools" style="display:none;">
+    <span class="toolbar-label">Selected</span>
+    <button class="toolbar-btn" id="overlayBoldBtn"   onclick="overlayToggleText('fontWeight','bold','normal')"  title="Bold"><b>B</b></button>
+    <button class="toolbar-btn" id="overlayItalicBtn" onclick="overlayToggleText('fontStyle','italic','normal')" title="Italic"><i>I</i></button>
+    <select class="font-size-select" id="overlayFontSize" onchange="overlaySetFontSize(+this.value)">
+      <option value="">Size</option>
+      <option>10</option><option>12</option><option>14</option><option>16</option>
+      <option>18</option><option>20</option><option>24</option><option>28</option>
+      <option>32</option><option>36</option><option>48</option>
+    </select>
+    <input type="color" class="color-input" id="overlayColor" value="#333333" onchange="overlaySetProp('fill',this.value)" title="Color">
+    <button class="toolbar-btn" onclick="overlayBringForward()" title="Bring Forward">&#8679;</button>
+    <button class="toolbar-btn" onclick="overlaySendBackward()" title="Send Backward">&#8681;</button>
+    <button class="toolbar-btn" onclick="overlayDelete()" title="Delete" style="color:var(--error);">&#10005;</button>
+  </div>
+
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+  <div class="sidebar">
+    <div class="sidebar-header">Report Sections</div>
+    <div class="section-list" id="sectionList"></div>
+    <div class="sidebar-footer">
+      <button class="add-section-btn" onclick="addBlankSection()">+ Add Blank Page</button>
+    </div>
+  </div>
+
+  <div class="editor-container">
+    <!-- Wrapper holds iframe + Fabric canvas stacked -->
+    <div class="iframe-wrapper" id="iframeWrapper">
+      <iframe id="reportFrame"></iframe>
+      <div id="overlayContainer">
+        <canvas id="overlayCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GENERATING OVERLAY -->
+<div class="generating-overlay" id="generatingOverlay">
+  <div class="generating-spinner"></div>
+  <div class="generating-text">Generating PDF...</div>
+</div>
+
+<!-- IMAGE MODAL -->
+<div class="modal-overlay" id="imageModal">
+  <div class="modal">
+    <h3>Insert Image</h3>
+    <div class="modal-dropzone" id="dropzone" onclick="document.getElementById('imageInput').click()">
+      Drop image here or click to browse
+    </div>
+    <input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleImageFile(this.files[0])">
+    <img id="imagePreview" style="max-width:100%; margin-bottom:16px; border-radius:6px; display:none;">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeImageModal()">Cancel</button>
+      <button class="btn btn-primary" id="insertImageBtn" onclick="insertOverlayImage()" disabled>Insert</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/editor.js"></script>
+<script src="/js/fabric-overlay.js"></script>
+</body>
+</html>

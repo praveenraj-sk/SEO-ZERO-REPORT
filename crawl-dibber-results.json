@@ -1,0 +1,1159 @@
+{
+  "summary": {
+    "pages_crawled": 85,
+    "total_images": 1889,
+    "missing_alt": 589,
+    "missing_alt_percent": "31.2",
+    "large_images": 47,
+    "max_image_size_kb": 672,
+    "image_formats": [
+      "png",
+      "webp",
+      "jpg"
+    ],
+    "schema_types": [
+      "WebSite",
+      "ImageObject"
+    ],
+    "pages_with_schema": 26,
+    "image_risk": "High Risk"
+  },
+  "pages": [
+    {
+      "url": "https://www.dibber.in/summer-camp-2026",
+      "total_images": 21,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 66,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/blank",
+      "total_images": 57,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 69,
+      "image_formats": [
+        "webp",
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/admissions",
+      "total_images": 15,
+      "missing_alt": 3,
+      "large_images": 1,
+      "max_image_size_kb": 183,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/open-day",
+      "total_images": 16,
+      "missing_alt": 3,
+      "large_images": 2,
+      "max_image_size_kb": 368,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/career-page",
+      "total_images": 11,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 60,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/playschool-admission",
+      "total_images": 29,
+      "missing_alt": 5,
+      "large_images": 0,
+      "max_image_size_kb": 39,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/admission-2026",
+      "total_images": 71,
+      "missing_alt": 31,
+      "large_images": 3,
+      "max_image_size_kb": 217,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/our-programmes",
+      "total_images": 19,
+      "missing_alt": 4,
+      "large_images": 2,
+      "max_image_size_kb": 435,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/environmentsg",
+      "total_images": 7,
+      "missing_alt": 2,
+      "large_images": 1,
+      "max_image_size_kb": 130,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/privacy-policy",
+      "total_images": 3,
+      "missing_alt": 0,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/admission-form",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/registration-form",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/blank-1",
+      "total_images": 5,
+      "missing_alt": 2,
+      "large_images": 0,
+      "max_image_size_kb": 13,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/admission-open-2026-all-branches",
+      "total_images": 67,
+      "missing_alt": 31,
+      "large_images": 2,
+      "max_image_size_kb": 120,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/summer-1",
+      "total_images": 13,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 52,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/book-your-appointment",
+      "total_images": 5,
+      "missing_alt": 2,
+      "large_images": 0,
+      "max_image_size_kb": 14,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/factsheet",
+      "total_images": 48,
+      "missing_alt": 2,
+      "large_images": 2,
+      "max_image_size_kb": 176,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/factsheet-old",
+      "total_images": 7,
+      "missing_alt": 4,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/daycare-admission",
+      "total_images": 29,
+      "missing_alt": 5,
+      "large_images": 0,
+      "max_image_size_kb": 39,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/career",
+      "total_images": 11,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 60,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/blank-2",
+      "total_images": 5,
+      "missing_alt": 2,
+      "large_images": 0,
+      "max_image_size_kb": 13,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/admission-landing-page-test-2",
+      "total_images": 28,
+      "missing_alt": 4,
+      "large_images": 0,
+      "max_image_size_kb": 65,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/copy-of-dibber-early-start-program",
+      "total_images": 9,
+      "missing_alt": 4,
+      "large_images": 0,
+      "max_image_size_kb": 25,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/franchise-business-opportunities",
+      "total_images": 57,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 69,
+      "image_formats": [
+        "webp",
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/copy-of-admission-form",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/find-a-preschool",
+      "total_images": 15,
+      "missing_alt": 3,
+      "large_images": 1,
+      "max_image_size_kb": 151,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/code-of-conduct",
+      "total_images": 7,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 84,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/summer-camp-2024",
+      "total_images": 7,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 41,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/esgovernance",
+      "total_images": 7,
+      "missing_alt": 2,
+      "large_images": 1,
+      "max_image_size_kb": 119,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/early-start-program",
+      "total_images": 9,
+      "missing_alt": 4,
+      "large_images": 0,
+      "max_image_size_kb": 25,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/enquiry-form",
+      "total_images": 5,
+      "missing_alt": 2,
+      "large_images": 0,
+      "max_image_size_kb": 15,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in",
+      "total_images": 97,
+      "missing_alt": 48,
+      "large_images": 2,
+      "max_image_size_kb": 435,
+      "image_formats": [
+        "png",
+        "webp",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "WebSite",
+        "WebSite"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/franchisee",
+      "total_images": 34,
+      "missing_alt": 13,
+      "large_images": 0,
+      "max_image_size_kb": 79,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/merito-from-test",
+      "total_images": 5,
+      "missing_alt": 2,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/about-us",
+      "total_images": 30,
+      "missing_alt": 12,
+      "large_images": 1,
+      "max_image_size_kb": 130,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/timeline",
+      "total_images": 20,
+      "missing_alt": 3,
+      "large_images": 1,
+      "max_image_size_kb": 120,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/test-page",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/merito-widget",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/media",
+      "total_images": 18,
+      "missing_alt": 2,
+      "large_images": 2,
+      "max_image_size_kb": 672,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/our-curriculum",
+      "total_images": 25,
+      "missing_alt": 2,
+      "large_images": 1,
+      "max_image_size_kb": 126,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/nursery-admission",
+      "total_images": 29,
+      "missing_alt": 5,
+      "large_images": 0,
+      "max_image_size_kb": 39,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/test",
+      "total_images": 24,
+      "missing_alt": 3,
+      "large_images": 1,
+      "max_image_size_kb": 115,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/copy-of-preview-program-2024",
+      "total_images": 72,
+      "missing_alt": 41,
+      "large_images": 4,
+      "max_image_size_kb": 333,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/corporate-info",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/esocietyg",
+      "total_images": 9,
+      "missing_alt": 2,
+      "large_images": 1,
+      "max_image_size_kb": 134,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/dibber-education-regulations",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/preview-program-2026",
+      "total_images": 35,
+      "missing_alt": 3,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/india-preschools-admissions-2025",
+      "total_images": 71,
+      "missing_alt": 31,
+      "large_images": 3,
+      "max_image_size_kb": 217,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/blog",
+      "total_images": 77,
+      "missing_alt": 2,
+      "large_images": 13,
+      "max_image_size_kb": 160,
+      "image_formats": [
+        "webp",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/preview-program-2024",
+      "total_images": 39,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/parenting-quiz",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/press-release",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/thank-you-franchise",
+      "total_images": 5,
+      "missing_alt": 2,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/preschool-admission",
+      "total_images": 29,
+      "missing_alt": 5,
+      "large_images": 0,
+      "max_image_size_kb": 39,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/legal",
+      "total_images": 14,
+      "missing_alt": 2,
+      "large_images": 1,
+      "max_image_size_kb": 182,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/code-of-conduct-form",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/franchise-opportunity",
+      "total_images": 102,
+      "missing_alt": 23,
+      "large_images": 1,
+      "max_image_size_kb": 108,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/life-at-dibber",
+      "total_images": 15,
+      "missing_alt": 3,
+      "large_images": 1,
+      "max_image_size_kb": 121,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/statutory-company-information",
+      "total_images": 4,
+      "missing_alt": 1,
+      "large_images": 0,
+      "max_image_size_kb": 6,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/contact-us",
+      "total_images": 15,
+      "missing_alt": 3,
+      "large_images": 0,
+      "max_image_size_kb": 36,
+      "image_formats": [
+        "jpg",
+        "png"
+      ],
+      "has_schema": false,
+      "schema_types": []
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-kharadi-pune",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-golf-course-road-gurugram",
+      "total_images": 19,
+      "missing_alt": 9,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-hsr-bengaluru",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-noida-sec-122",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-sahakar-nagar-bengaluru",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-bellandur-bengaluru",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/rmv-dollars-colony-bengaluru",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-in-ecc-road-whitefield",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-nalagandla-hyderabad",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-jubilee-hills",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-bagalur-bengaluru",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-lokhandwala",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-in-hebbal-dasarahalli",
+      "total_images": 19,
+      "missing_alt": 9,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-in-gurgaon-sec-54",
+      "total_images": 19,
+      "missing_alt": 9,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-sholinganallur-chennai",
+      "total_images": 21,
+      "missing_alt": 11,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-jp-nagar-bengaluru",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-patliputra-patna",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-banjara-hills",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-manyata-tech-park-bengaluru",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-greater-kailash-new-delhi",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-gurgaon-sec-50-haryana",
+      "total_images": 19,
+      "missing_alt": 9,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-danapur-patna",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-kondapur-hydrabad",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 71,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-sainikpuri-secunderabad",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    },
+    {
+      "url": "https://www.dibber.in/branches/preschool-whitefield-bengaluru",
+      "total_images": 20,
+      "missing_alt": 10,
+      "large_images": 0,
+      "max_image_size_kb": 87,
+      "image_formats": [
+        "png",
+        "jpg"
+      ],
+      "has_schema": true,
+      "schema_types": [
+        "ImageObject"
+      ]
+    }
+  ]
+}

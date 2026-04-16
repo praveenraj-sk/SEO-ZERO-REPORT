@@ -1,0 +1,124 @@
+/* Report Block Styles — extracted from report_template.hbs for GrapesJS editor-v2 */
+
+@import url('https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6,
+.cover-title, .cover-subtitle, .section-title, .section-subtitle, .summary-title {
+    font-family: 'Gelasio', Georgia, serif;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.page {
+    max-width: 210mm;
+    width: 100%;
+    min-height: 297mm;
+    padding: 40px 50px;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    margin: 0 auto;
+}
+
+.page:last-child {
+    page-break-after: auto;
+}
+
+@media print {
+    .page { min-height: 297mm; }
+}
+
+.page-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo-left img { height: 60px; object-fit: contain; }
+.footer-logo-right img { height: 60px; object-fit: contain; }
+
+.cover-title {
+    font-size: 36px;
+    color: #2c3e50;
+    margin-top: 60px;
+    line-height: 1.6;
+}
+
+.cover-subtitle {
+    font-size: 20px;
+    color: #555;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+.cover-info-box {
+    background: #f8d7da;
+    padding: 20px 25px;
+    border-radius: 4px;
+    margin-top: 35px;
+    max-width: 400px;
+}
+
+.cover-info-box p { margin: 10px 0; font-size: 15px; line-height: 1.7; }
+.cover-info-box strong { color: #333; }
+.cover-info-box a { color: #0066cc; }
+
+.summary-section { text-align: center; margin-top: 60px; }
+.summary-title { font-size: 24px; color: #2c3e50; margin-bottom: 30px; }
+
+.metric-row { display: flex; justify-content: center; gap: 60px; }
+.metric-box { text-align: center; }
+.metric-value { font-size: 48px; font-weight: bold; color: #d63031; }
+.metric-value.green { color: #0cce6b; }
+.metric-value.orange { color: #ffa400; }
+.metric-value.red { color: #d63031; }
+.metric-value.dark { color: #2c3e50; }
+.metric-label { font-size: 14px; color: #555; margin-top: 5px; }
+.metric-sublabel { font-size: 12px; color: #888; }
+
+hr { border: none; border-top: 2px solid #e0e0e0; margin: 30px 0; }
+
+.section-title { font-size: 26px; color: #2c3e50; margin-bottom: 15px; }
+.section-subtitle { font-size: 14px; color: #555; margin-bottom: 20px; }
+
+.card-row { display: flex; gap: 15px; margin-bottom: 15px; }
+.card { border: 1px solid #e0e0e0; border-radius: 6px; padding: 15px; flex: 1; }
+.card-title { font-size: 14px; color: #555; margin-bottom: 8px; text-decoration: underline; }
+.card-body { font-size: 13px; color: #333; }
+.card-body .highlight-red { color: #d63031; font-weight: bold; }
+.card-body .highlight-green { color: #0cce6b; font-weight: bold; }
+.card-body .highlight-orange { color: #ffa400; font-weight: bold; }
+
+.warning-box { background: #f8d7da; padding: 12px 20px; border-radius: 4px; margin: 15px 0; display: flex; align-items: center; gap: 10px; }
+.warning-box strong { color: #333; }
+.success-box { background: #d4edda; padding: 12px 20px; border-radius: 4px; margin: 15px 0; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; }
+th { background: #f8f9fa; color: #444; padding: 10px; text-align: left; font-weight: 600; }
+td { padding: 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+
+.text-red { color: #d63031; }
+.text-green { color: #0cce6b; }
+.text-orange { color: #ffa400; }
+
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+.comp-card { border: 1px solid #e0e0e0; border-radius: 6px; padding: 20px; }
+.comp-card h4 { font-size: 16px; color: #2c3e50; margin-bottom: 10px; text-decoration: underline; }
+.comp-card p { font-size: 13px; margin: 6px 0; }
+
+.gbp-insight { font-size: 14px; color: #333; margin: 10px 0; }
+.gbp-review { font-size: 13px; color: #444; margin: 8px 0; padding-left: 10px; border-left: 3px solid #ffa400; }
+.stars { color: #ffa400; }

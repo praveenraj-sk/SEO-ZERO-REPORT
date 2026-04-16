@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Zero — Report Editor v2</title>
+  <link rel="stylesheet" href="/css/editor-v2.css">
+  <!-- GrapesJS -->
+  <link rel="stylesheet" href="https://unpkg.com/grapesjs@0.21.10/dist/css/grapes.min.css">
+  <script src="https://unpkg.com/grapesjs@0.21.10/dist/grapes.min.js"></script>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="ev2-topbar">
+  <div class="ev2-topbar-left">
+    <div class="ev2-logo">SEO Zero <span class="ev2-badge">v2</span></div>
+    <div class="ev2-status" id="statusText">Loading editor...</div>
+  </div>
+  <div class="ev2-topbar-right">
+    <button class="ev2-btn ev2-btn-secondary" id="undoBtn" title="Undo">&#8617; Undo</button>
+    <button class="ev2-btn ev2-btn-secondary" id="redoBtn" title="Redo">&#8618; Redo</button>
+    <button class="ev2-btn ev2-btn-secondary" id="saveBtn">Save</button>
+    <button class="ev2-btn ev2-btn-primary" id="pdfBtn">Export PDF</button>
+  </div>
+</div>
+
+<!-- MAIN EDITOR -->
+<div class="ev2-main">
+  <!-- Left Panel: Blocks -->
+  <div class="ev2-panel ev2-panel-left">
+    <div class="ev2-panel-header">Blocks</div>
+    <div id="blocks-panel"></div>
+  </div>
+
+  <!-- Center: GrapesJS Canvas -->
+  <div class="ev2-canvas-wrap">
+    <div id="gjs"></div>
+  </div>
+
+  <!-- Right Panel: Style Manager + Layers -->
+  <div class="ev2-panel ev2-panel-right">
+    <div class="ev2-panel-tabs">
+      <button class="ev2-tab active" data-tab="styles">Styles</button>
+      <button class="ev2-tab" data-tab="layers">Layers</button>
+    </div>
+    <div class="ev2-tab-content" id="tab-styles">
+      <div id="styles-panel"></div>
+    </div>
+    <div class="ev2-tab-content" id="tab-layers" style="display:none;">
+      <div id="layers-panel"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="ev2-loading" id="loadingOverlay">
+  <div class="ev2-spinner"></div>
+  <div class="ev2-loading-text" id="loadingText">Loading editor...</div>
+</div>
+
+<script src="/js/blocks/seo-blocks.js"></script>
+<script src="/js/editor-v2.js"></script>
+</body>
+</html>

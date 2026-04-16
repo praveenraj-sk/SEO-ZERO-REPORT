@@ -1,0 +1,312 @@
+{
+  "search_metadata": {
+    "id": "69be4395895d901296b356a5",
+    "status": "Success",
+    "json_endpoint": "https://serpapi.com/searches/iM_gAR6xkGAjF6DglYTt9Q/69be4395895d901296b356a5.json",
+    "pixel_position_endpoint": "https://serpapi.com/searches/iM_gAR6xkGAjF6DglYTt9Q/69be4395895d901296b356a5.json_with_pixel_position",
+    "created_at": "2026-03-21 07:07:01 UTC",
+    "processed_at": "2026-03-21 07:07:01 UTC",
+    "google_url": "https://www.google.com/search?q=site%3Adibber.in&oq=site%3Adibber.in&num=10&filter=0&sourceid=chrome&ie=UTF-8",
+    "raw_html_file": "https://serpapi.com/searches/iM_gAR6xkGAjF6DglYTt9Q/69be4395895d901296b356a5.html",
+    "total_time_taken": 3.16
+  },
+  "search_parameters": {
+    "engine": "google",
+    "q": "site:dibber.in",
+    "google_domain": "google.com",
+    "num": "10",
+    "device": "desktop",
+    "filter": "0"
+  },
+  "search_information": {
+    "query_displayed": "site:dibber.in",
+    "total_results": 201,
+    "time_taken_displayed": 0.14,
+    "organic_results_state": "Results for exact spelling"
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "Dibber Play School: Premier International Preschool in India",
+      "link": "https://www.dibber.in/",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECBwQAQ",
+      "displayed_link": "https://www.dibber.in",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP84UKOAi9xGTrGj-p0r2EOk.png",
+      "snippet": "Dibber International Preschool in India focuses on education that extends beyond books, using a proven pedagogy rooted in Nordic learning principles.",
+      "about_this_result": {
+        "source": {
+          "description": "Dibber International Preschool in India focuses on education that extends beyond books, using a proven pedagogy rooted in Nordic learning principles.",
+          "source_info_link": "https://www.dibber.in/",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIPztfGmR9yJSo8TRNF8OjISVc0spTSsKDHLR6Ljdy1kZl.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2F",
+      "source": "Dibber India"
+    },
+    {
+      "position": 2,
+      "title": "Dibber Parenting Blog",
+      "link": "https://www.dibber.in/blog",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/blog&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECCsQAQ",
+      "displayed_link": "https://www.dibber.in › blog",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP8oLfsjmdn_D0tz3TV16VC4.png",
+      "date": "Feb 25, 2025",
+      "snippet": "Our Global Presence · Discover how Dibber brings Nordic pedagogy to schools around the world · Norway · Finland · India · Latvia · Germany.",
+      "about_this_result": {
+        "source": {
+          "description": "Our Global Presence · Discover how Dibber brings Nordic pedagogy to schools around the world · Norway · Finland · India · Latvia · Germany.",
+          "source_info_link": "https://www.dibber.in/blog",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP1Wak3DWtt0LY3BiZNz_C-A-Me-16Z-XH7xbPo5z0Mut.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/blog&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2Fblog",
+      "source": "Dibber India"
+    },
+    {
+      "position": 3,
+      "title": "The Dibber History Timeline",
+      "link": "https://www.dibber.in/timeline",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/timeline&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECCQQAQ",
+      "displayed_link": "https://www.dibber.in › timeline",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP_zV7l4XRIc5tVIefNCK0Dk.png",
+      "snippet": "Curious to know about Dibber's history? Learn about when and who started this journey and how Dibber became an international preschool.",
+      "about_this_result": {
+        "source": {
+          "description": "Curious to know about Dibber's history? Learn about when and who started this journey and how Dibber became an international preschool.",
+          "source_info_link": "https://www.dibber.in/timeline",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIPwGmDjBKoRBWOX7ojQdHyq6fYyOm4Lz5FGJ3l_iWABeE.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/timeline&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2Ftimeline",
+      "source": "Dibber India"
+    },
+    {
+      "position": 4,
+      "title": "Nordic Curriculum",
+      "link": "https://www.dibber.in/admissions",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/admissions&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECB0QAQ",
+      "displayed_link": "https://www.dibber.in › admissions",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP1vut4xYwBb7fcnau4g3Kr8.png",
+      "snippet": "Dibber follows the Nordic approach to education which is respected the world over and focuses on the overall development of the child.",
+      "about_this_result": {
+        "source": {
+          "description": "Dibber follows the Nordic approach to education which is respected the world over and focuses on the overall development of the child.",
+          "source_info_link": "https://www.dibber.in/admissions",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP9cnv60VHVCpswAoE4sOC1SdTAsBaeQZPSe6M_rWgIZP.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/admissions&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2Fadmissions",
+      "source": "Dibber India"
+    },
+    {
+      "position": 5,
+      "title": "Dibber India",
+      "link": "https://admissions.dibber.in/",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://admissions.dibber.in/&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECCAQAQ",
+      "displayed_link": "https://admissions.dibber.in",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP5qffJTPG3g3_IM9NXhMLjw.png",
+      "snippet": "Admission Enquiry Form · Select Program · Select City · Select Preferred Location · Personal visit date and Time · Personal Visit Reschedule Date 1 · Personal ...",
+      "about_this_result": {
+        "source": {
+          "description": "Admission Enquiry Form · Select Program · Select City · Select Preferred Location · Personal visit date and Time · Personal Visit Reschedule Date 1 · Personal ...",
+          "source_info_link": "https://admissions.dibber.in/",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIPwhIKzFkHYOXDjl1Ajo4CN-pc-ZMh4qpXXlqOywQSIDp.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://admissions.dibber.in/&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fadmissions.dibber.in%2F",
+      "source": "Dibber India"
+    },
+    {
+      "position": 6,
+      "title": "About Dibber | Leading International Preschool in India",
+      "link": "https://www.dibber.in/our-programmes",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/our-programmes&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECCwQAQ",
+      "displayed_link": "https://www.dibber.in › our-programmes",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP_nejfwzcvsfMSjiwx_SssA.png",
+      "snippet": "Dibber preschools offer early childhood education programs to children from 6 months of age up to 6 years of age.",
+      "about_this_result": {
+        "source": {
+          "description": "Dibber preschools offer early childhood education programs to children from 6 months of age up to 6 years of age.",
+          "source_info_link": "https://www.dibber.in/our-programmes",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP6yAruGxGAjlzeUm0MFhFQMYS3eZwRWZP5-UNfAw5fAp.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/our-programmes&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2Four-programmes",
+      "source": "Dibber India"
+    },
+    {
+      "position": 7,
+      "title": "Best International Preschool Franchise Opportunity in India",
+      "link": "https://www.dibber.in/franchise-opportunity",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/franchise-opportunity&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECCMQAQ",
+      "displayed_link": "https://www.dibber.in › franchise-opportunity",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP6TCMedKYOBar1erj5BxVI0.png",
+      "snippet": "Start your preschool franchise in India with Dibber. Explore opportunities for Playschool, Playgroup, Nursery, and Kindergarten education. Contact us now!",
+      "about_this_result": {
+        "source": {
+          "description": "Start your preschool franchise in India with Dibber. Explore opportunities for Playschool, Playgroup, Nursery, and Kindergarten education. Contact us now!",
+          "source_info_link": "https://www.dibber.in/franchise-opportunity",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP5ei0QUnJBLlpLjhpclDgG71CAzYq8c62JjqcGTi6d44.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/franchise-opportunity&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2Ffranchise-opportunity",
+      "source": "Dibber India"
+    },
+    {
+      "position": 8,
+      "title": "Nordic Curriculum",
+      "link": "https://www.dibber.in/our-curriculum",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/our-curriculum&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECDgQAQ",
+      "displayed_link": "https://www.dibber.in › our-curriculum",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIPxKBghcDkSBMA6F2LRlpFkc.png",
+      "snippet": "Dibber follows the Nordic approach to education which is respected the world over and focuses on the overall development of the child.",
+      "about_this_result": {
+        "source": {
+          "description": "Dibber follows the Nordic approach to education which is respected the world over and focuses on the overall development of the child.",
+          "source_info_link": "https://www.dibber.in/our-curriculum",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIPyny64Hp5bSFZqPr0vatzH-R3sbyUljzBzme11nIaDxo.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/our-curriculum&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2Four-curriculum",
+      "source": "Dibber India"
+    },
+    {
+      "position": 9,
+      "title": "About Dibber | Leading International Preschool in India",
+      "link": "https://www.dibber.in/about-us",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/about-us&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECDUQAQ",
+      "displayed_link": "https://www.dibber.in › about-us",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIPxb8IWSBVI5MwH4-Rf4PXaU.png",
+      "snippet": "Dibber's vision and mission: To be the top preschool and playschool in India, nurturing young minds for a brighter future through excellence in education.",
+      "about_this_result": {
+        "source": {
+          "description": "Dibber's vision and mission: To be the top preschool and playschool in India, nurturing young minds for a brighter future through excellence in education.",
+          "source_info_link": "https://www.dibber.in/about-us",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP52y9GaUvdANQojL2R4yjgMaF10eoW_OfuP41JzP44JL.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/about-us&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2Fabout-us",
+      "source": "Dibber India"
+    },
+    {
+      "position": 10,
+      "title": "Press Release",
+      "link": "https://www.dibber.in/press-release",
+      "redirect_link": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.dibber.in/press-release&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQFnoECDsQAQ",
+      "displayed_link": "https://www.dibber.in › press-release",
+      "favicon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP5avL83sImC9PRUthUcEskI.png",
+      "date": "May 3, 2023",
+      "snippet": "Dibber has launched three centres in Bengaluru, one each in Hyderabad and Pune and plans to open 20 schools by March 2024 in Hyderabad, Pune, Gurugram, Kochi, ...",
+      "about_this_result": {
+        "source": {
+          "description": "Dibber has launched three centres in Bengaluru, one each in Hyderabad and Pune and plans to open 20 schools by March 2024 in Hyderabad, Pune, Gurugram, Kochi, ...",
+          "source_info_link": "https://www.dibber.in/press-release",
+          "icon": "https://serpapi.com/searches/69be4395895d901296b356a5/images/ryvkcuD26AFVsIPmQOeIP_w49vr9h7j1TAHefT3jKTp6oPnrArZ79L69j5mNE_F0.png"
+        },
+        "languages": [
+          "en"
+        ],
+        "regions": [
+          "US"
+        ]
+      },
+      "about_page_link": "https://www.google.com/search?q=About+https://www.dibber.in/press-release&tbm=ilp",
+      "about_page_serpapi_link": "https://serpapi.com/search.json?engine=google_about_this_result&google_domain=google.com&q=About+https%3A%2F%2Fwww.dibber.in%2Fpress-release",
+      "source": "Dibber India"
+    }
+  ],
+  "pagination": {
+    "current": 1,
+    "next": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=10&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8NMDegQIChAW",
+    "other_pages": {
+      "2": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=10&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAE",
+      "3": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=20&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAG",
+      "4": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=30&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAI",
+      "5": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=40&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAK",
+      "6": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=50&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAM",
+      "7": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=60&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAO",
+      "8": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=70&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAQ",
+      "9": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=80&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAS",
+      "10": "https://www.google.com/search?q=site:dibber.in&sca_esv=27b4386c1dd0bc91&ei=mEO-aZr7CZae5NoPg8rK0AI&start=90&sa=N&filter=0&sstk=Af77f_etQ5as62RzXV-xIIeuTwPHQ0Cmt6Pr_ux680vGPX1ahXFK_qgtf98FF2StVsL85or9gdAlg_pyVqeiA5FnMNCRAXqHQ0EQCA&ved=2ahUKEwiap6KXt7CTAxUWD1kFHQOlEioQ8tMDegQIChAU"
+    }
+  },
+  "serpapi_pagination": {
+    "current": 1,
+    "next_link": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=10",
+    "next": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=10",
+    "other_pages": {
+      "2": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=10",
+      "3": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=20",
+      "4": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=30",
+      "5": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=40",
+      "6": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=50",
+      "7": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=60",
+      "8": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=70",
+      "9": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=80",
+      "10": "https://serpapi.com/search.json?device=desktop&engine=google&filter=0&google_domain=google.com&num=10&q=site%3Adibber.in&start=90"
+    }
+  }
+}

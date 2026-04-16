@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Zero — Generate Report</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/form.css">
+  <style>
+    .kw-picker-wrap { margin-bottom: 12px; }
+    .kw-picker {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg-primary); max-height: 200px; overflow-y: auto;
+      margin-top: 6px;
+    }
+    .kw-picker-label {
+      font-size: 11px; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px;
+    }
+    .kw-picker-label .kw-count { float: right; font-weight: 400; }
+    .kw-picker-label .kw-count.full { color: #4f8ef7; font-weight: 600; }
+    .kw-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 10px; cursor: pointer; transition: background 0.1s;
+      user-select: none; font-size: 12px;
+    }
+    .kw-row:hover { background: var(--bg-tertiary); }
+    .kw-row.checked { background: rgba(79,142,247,0.07); }
+    .kw-row input[type="checkbox"] { width: 13px; height: 13px; accent-color: #4f8ef7; flex-shrink: 0; cursor: pointer; }
+    .kw-badge {
+      width: 16px; height: 16px; border-radius: 50%; background: #4f8ef7;
+      color: #fff; font-size: 9px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; visibility: hidden;
+    }
+    .kw-row.checked .kw-badge { visibility: visible; }
+    .kw-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kw-vol { font-size: 10px; color: var(--text-muted); min-width: 36px; text-align: right; }
+    .kw-pos { font-size: 10px; color: var(--text-muted); min-width: 30px; text-align: right; }
+    .kw-empty { padding: 10px; text-align: center; font-size: 11px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+<div class="form-page">
+  <div class="form-container" style="max-width: 640px;">
+    <div class="form-header">
+      <div>
+        <h1>SEO Zero</h1>
+        <p class="form-subtitle">Generate Report from Stored Data</p>
+      </div>
+      <a href="/" class="nav-link">Extract Data</a>
+    </div>
+
+    <form id="reportForm">
+      <!-- Client Selection -->
+      <div class="section-divider">Client</div>
+
+      <label class="form-label required">Client Website</label>
+      <select class="form-input" name="client" id="clientSelect" required>
+        <option value="">Loading domains...</option>
+      </select>
+      <div id="clientKeywords" class="kw-picker-wrap"></div>
+
+      <label class="form-label">Client Logo <span class="optional">(optional)</span></label>
+      <div class="logo-upload" id="logoUpload">
+        <input type="file" id="logoInput" accept="image/*" hidden>
+        <div class="logo-preview" id="logoPreview">
+          <span class="logo-placeholder">Click to upload logo</span>
+        </div>
+      </div>
+
+      <!-- Competitor Selection -->
+      <div class="section-divider">
+        <span>Competitors</span>
+        <button type="button" class="refresh-btn" id="refreshDomains">Refresh List</button>
+      </div>
+
+      <div class="domain-picker" id="domainPicker">
+        <p class="loading-text">Loading domains from database...</p>
+      </div>
+
+      <div class="selected-info" id="selectedInfo" style="display:none;">
+        <span id="selectedCount">0</span> competitors selected
+        <span class="selected-note">(first selected = top competitor)</span>
+      </div>
+
+      <button type="submit" class="form-submit" id="submitBtn">Generate Report</button>
+    </form>
+
+    <!-- Report Progress Panel -->
+    <div class="progress-panel" id="progressPanel">
+      <div class="progress-title">Report Generation</div>
+      <ul class="step-list" id="stepList"></ul>
+      <div class="progress-error" id="progressError" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Re-extract Modal -->
+<div class="modal-overlay" id="reextractModal" style="display:none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title">Re-extracting: <strong id="reextractDomain"></strong></span>
+      <span class="modal-close" id="modalClose">&times;</span>
+    </div>
+    <div id="reextractForm" style="margin-bottom: 12px;">
+      <label class="form-label required" style="font-size:12px;">Service / Category</label>
+      <input class="form-input" type="text" id="reextractService" placeholder="e.g. school" style="margin-bottom:8px;">
+      <label class="form-label required" style="font-size:12px;">Location</label>
+      <input class="form-input" type="text" id="reextractLocation" placeholder="e.g. chennai" style="margin-bottom:8px;">
+      <button type="button" class="form-submit" id="reextractStartBtn" style="padding: 8px 16px; font-size: 13px;">Start Re-extract</button>
+    </div>
+    <ul class="step-list" id="reextractSteps" style="display:none;"></ul>
+    <div class="progress-error" id="reextractError" style="display:none;"></div>
+    <div class="progress-success" id="reextractSuccess" style="display:none;"></div>
+  </div>
+</div>
+
+<script src="/js/report-form.js"></script>
+</body>
+</html>
