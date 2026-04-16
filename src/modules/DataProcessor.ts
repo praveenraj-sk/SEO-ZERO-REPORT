@@ -147,6 +147,33 @@ export class DataProcessor {
     return 'Poor';
   }
 
+  /**
+   * Health Score (0-100): measures technical correctness of the site.
+   * Starts at 100 and deducts points for each issue found.
+   */
+  private calculateHealthScore(comp: ProcessedCompetitor): number {
+    const op = comp.onpage as OnPageResult;
+    if (!op || !op.pages_crawled) return 0;
+
+    let score = 100;
+    const pages = op.pages_crawled || 1;
+
+    // Critical deductions
+    if (!op.has_sitemap)                          score -= 15;
+    if (op.robots_disallow_all)                   score -= 15;
+    if (op.h1_missing_pages.length > 0)           score -= Math.min(op.h1_missing_pages.length / pages * 20, 15);
+    if (op.missing_alt > 0)                       score -= Math.min(op.missing_alt / Math.max(op.total_images, 1) * 15, 10);
+    if (!op.has_schema)                           score -= 10;
+    if (op.noindex_pages.length > 0)              score -= Math.min(op.noindex_pages.length * 2, 8);
+    if (op.unminified_js_css_count > 0)           score -= Math.min(op.unminified_js_css_count, 10);
+    if (op.low_text_html_pages.length > 0)        score -= Math.min(op.low_text_html_pages.length * 2, 8);
+    if (op.underscore_url_pages.length > 0)       score -= Math.min(op.underscore_url_pages.length, 5);
+    if (!op.has_custom_404)                       score -= 3;
+    if (op.canonical_missing_pages.length > 0)   score -= Math.min(op.canonical_missing_pages.length / pages * 10, 5);
+
+    return Math.max(Math.round(score), 0);
+  }
+
   private classifyImageRisk(onpage: OnPageResult | Record<string, never>): string {
     const op = onpage as OnPageResult;
     if (!op || !op.total_images) return 'No Images';
@@ -180,6 +207,7 @@ export class DataProcessor {
         seo_score: 0,
         seo_status: '',
         seo_plugin: entry.seo_plugin || '',
+        health_score: 0,
       };
       this.cleanData.push(cleanRow);
     }
@@ -209,6 +237,7 @@ export class DataProcessor {
       comp.seo_score = this.calculateSeoScore(comp);
       comp.seo_status = this.generateSeoStatus(comp.seo_score);
       comp.organic_traffic_display = formatNumber(comp.organic_traffic);
+      comp.health_score = this.calculateHealthScore(comp);
     }
 
     log.info(`Market baselines: Auth=${this.marketAverages.avg_authority.toFixed(1)}, Traffic=${this.marketAverages.avg_traffic.toFixed(0)}, Backlinks=${this.marketAverages.avg_backlinks.toFixed(0)}`);

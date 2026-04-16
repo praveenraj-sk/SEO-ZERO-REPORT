@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { Page } from 'playwright';
 import { createModuleLogger } from '../../config/logger';
 
 const log = createModuleLogger('TechnicalChecks');
@@ -18,6 +19,81 @@ export async function checkCustom404(domain: string, baseUrl?: string): Promise<
     if (resp.status === 404) return true;
     if (isRedirectedToHome) return false;
     return false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Count unminified JS and CSS files on a page.
+ * A file is considered unminified if its fetched content has many
+ * long lines (>500 chars) — minified files are typically one or two lines.
+ */
+export async function countUnminifiedAssets(page: Page): Promise<number> {
+  try {
+    const urls: string[] = await page.evaluate(/* istanbul ignore next */ () => {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      const d = (globalThis as any).document;
+      const scripts = Array.from(d.querySelectorAll('script[src]'))
+        .map((el) => (el as any).src as string)
+        .filter((s: string) => s && !s.includes('google') && !s.includes('facebook') && !s.includes('analytics'));
+      const styles = Array.from(d.querySelectorAll('link[rel="stylesheet"][href]'))
+        .map((el) => (el as any).href as string)
+        .filter((h: string) => h && !h.includes('fonts.googleapis') && !h.includes('cdn'));
+      return [...scripts, ...styles].slice(0, 20);
+    });
+
+    let unminifiedCount = 0;
+    for (const url of urls) {
+      try {
+        const resp = await axios.get(url, {
+          timeout: 8000,
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SEOBot/1.0)' },
+          responseType: 'text',
+        });
+        const text: string = resp.data || '';
+        const lines = text.split('\n');
+        const longLines = lines.filter((l) => l.length > 500).length;
+        // If more than 5% of lines are long → unminified
+        if (lines.length > 5 && longLines / lines.length < 0.1) {
+          unminifiedCount++;
+        }
+      } catch { /* skip this file */ }
+    }
+    return unminifiedCount;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Calculate text-to-HTML ratio for the current page.
+ * Returns ratio as a percentage (0–100).
+ * Low ratio (<10%) = thin content warning.
+ */
+export async function getTextHtmlRatio(page: Page): Promise<number> {
+  try {
+    return await page.evaluate(() => {
+      const d = (globalThis as any).document;
+      const html: string = d.documentElement?.outerHTML || '';
+      const text: string = d.body?.innerText || '';
+      if (!html.length) return 0;
+      return Math.round((text.length / html.length) * 100);
+    });
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Check if a URL contains underscores in its path segments.
+ */
+export function hasUnderscoreInPath(url: string): boolean {
+  try {
+    const pathname = new URL(url).pathname;
+    // Ignore query strings and fragments; check path segments only
+    const segments = pathname.split('/').filter(Boolean);
+    return segments.some((seg) => seg.includes('_'));
   } catch {
     return false;
   }

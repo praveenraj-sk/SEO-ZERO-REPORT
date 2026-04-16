@@ -71,6 +71,10 @@ export function getDummyProcessedData(businessData: BusinessData): ProcessedData
         sitemap_url: `https://${domain}/sitemap.xml`,
         has_robots_txt: true,
         robots_disallow_all: false,
+        unminified_js_css_count: 0,
+        low_text_html_pages: [],
+        underscore_url_pages: [],
+        health_score: 0,
       },
       image_risk: 'Medium Risk',
       platform: 'WordPress',
@@ -98,6 +102,7 @@ export function getDummyProcessedData(businessData: BusinessData): ProcessedData
       seo_score: Math.floor(Math.random() * 6) + 3,
       seo_status: 'Average',
       seo_plugin: '',
+      health_score: Math.floor(Math.random() * 30) + 60,
     };
   });
 

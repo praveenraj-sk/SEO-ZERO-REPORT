@@ -8,6 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -26,17 +31,39 @@
         }
 
         .page {
-            max-width: 210mm;
-            width: 100%;
+            width: 210mm;
             min-height: 297mm;
-            padding: 40px 50px;
+            padding: 36px 44px 28px 44px;
             page-break-after: always;
+            break-after: always;
             display: flex;
             flex-direction: column;
+            position: relative;
+            overflow: hidden;
         }
 
         .page:last-child {
             page-break-after: auto;
+            break-after: auto;
+        }
+
+        /* Prevent content blocks from splitting across pages */
+        .card, .comp-card, .warning-box, .success-box,
+        .gbp-review, .metric-row, .card-row {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* Keep headings attached to following content */
+        h2, h3, h4 {
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+
+        /* Keep table rows together */
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
         @media print {
@@ -371,6 +398,13 @@
                     <div class="metric-label">Organic Keywords</div>
                     <div class="metric-sublabel">Ranked Keywords</div>
                 </div>
+                {{#if cover_comp.health_score}}
+                <div class="metric-box">
+                    <div class="metric-value" style="color:{{#ifCond cover_comp.health_score '>=' 80}}#0cce6b{{else}}{{#ifCond cover_comp.health_score '>=' 50}}#ffa400{{else}}#ff4e42{{/ifCond}}{{/ifCond}}">{{cover_comp.health_score}}</div>
+                    <div class="metric-label">Health Score</div>
+                    <div class="metric-sublabel">Out of 100</div>
+                </div>
+                {{/if}}
             </div>
             {{/if}}
         </div>
@@ -405,6 +439,13 @@
                     <div class="metric-label">Organic Keywords</div>
                     <div class="metric-sublabel">Ranked Keywords</div>
                 </div>
+                {{#if cover_comp.health_score}}
+                <div class="metric-box">
+                    <div class="metric-value" style="color:{{#ifCond cover_comp.health_score '>=' 80}}#0cce6b{{else}}{{#ifCond cover_comp.health_score '>=' 50}}#ffa400{{else}}#ff4e42{{/ifCond}}{{/ifCond}}">{{cover_comp.health_score}}</div>
+                    <div class="metric-label">Health Score</div>
+                    <div class="metric-sublabel">Out of 100</div>
+                </div>
+                {{/if}}
             </div>
         </div>
         {{/with}}
@@ -609,6 +650,86 @@
 
         </div>
 
+        <!-- ===== Critical Technical Issues ===== -->
+        {{#if (or client.onpage.unminified_js_css_count (length client.onpage.low_text_html_pages) (length client.onpage.underscore_url_pages) (length client.onpage.h1_missing_pages) (not client.onpage.has_sitemap) client.onpage.robots_disallow_all)}}
+        <h3 style="font-size:16px; color:#c0392b; margin-top:28px; margin-bottom:12px; text-transform:uppercase; letter-spacing:.5px;">
+            Critical Technical Issues Requiring Immediate Attention
+        </h3>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+
+            {{#unless client.onpage.has_sitemap}}
+            <div style="flex:1 1 calc(33% - 8px); min-width:160px; background:#c0392b; border-radius:6px; padding:14px 16px; color:#fff;">
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:.5px; opacity:.85; margin-bottom:6px;">Sitemap</div>
+                <div style="font-size:14px; font-weight:700;">Missing</div>
+                <div style="font-size:11px; margin-top:6px; opacity:.9;">Submit a sitemap.xml to Google Search Console immediately.</div>
+            </div>
+            {{/unless}}
+
+            {{#if client.onpage.robots_disallow_all}}
+            <div style="flex:1 1 calc(33% - 8px); min-width:160px; background:#c0392b; border-radius:6px; padding:14px 16px; color:#fff;">
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:.5px; opacity:.85; margin-bottom:6px;">Robots.txt</div>
+                <div style="font-size:14px; font-weight:700;">Blocking All Crawlers</div>
+                <div style="font-size:11px; margin-top:6px; opacity:.9;">Remove Disallow: / from robots.txt — Google cannot index this site.</div>
+            </div>
+            {{/if}}
+
+            {{#if client.onpage.unminified_js_css_count}}
+            <div style="flex:1 1 calc(33% - 8px); min-width:160px; background:#c0392b; border-radius:6px; padding:14px 16px; color:#fff;">
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:.5px; opacity:.85; margin-bottom:6px;">Unminified JS / CSS</div>
+                <div style="font-size:14px; font-weight:700;">{{client.onpage.unminified_js_css_count}} File(s) Detected</div>
+                <div style="font-size:11px; margin-top:6px; opacity:.9;">Minify scripts and stylesheets to reduce page load time.</div>
+            </div>
+            {{/if}}
+
+            {{#if (length client.onpage.h1_missing_pages)}}
+            <div style="flex:1 1 calc(33% - 8px); min-width:160px; background:#c0392b; border-radius:6px; padding:14px 16px; color:#fff;">
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:.5px; opacity:.85; margin-bottom:6px;">Missing H1 Headings</div>
+                <div style="font-size:14px; font-weight:700;">{{length client.onpage.h1_missing_pages}} Page(s)</div>
+                <div style="font-size:11px; margin-top:6px; opacity:.9;">Add a single descriptive H1 tag to every page for on-page SEO.</div>
+            </div>
+            {{/if}}
+
+            {{#if (length client.onpage.low_text_html_pages)}}
+            <div style="flex:1 1 calc(33% - 8px); min-width:160px; background:#e67e22; border-radius:6px; padding:14px 16px; color:#fff;">
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:.5px; opacity:.85; margin-bottom:6px;">Low Text-to-HTML Ratio</div>
+                <div style="font-size:14px; font-weight:700;">{{length client.onpage.low_text_html_pages}} Page(s)</div>
+                <div style="font-size:11px; margin-top:6px; opacity:.9;">Thin content detected (&lt;10% text ratio). Add more meaningful copy.</div>
+            </div>
+            {{/if}}
+
+            {{#if (length client.onpage.underscore_url_pages)}}
+            <div style="flex:1 1 calc(33% - 8px); min-width:160px; background:#e67e22; border-radius:6px; padding:14px 16px; color:#fff;">
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:.5px; opacity:.85; margin-bottom:6px;">Underscore in URLs</div>
+                <div style="font-size:14px; font-weight:700;">{{length client.onpage.underscore_url_pages}} Page(s)</div>
+                <div style="font-size:11px; margin-top:6px; opacity:.9;">Use hyphens (-) instead of underscores (_) in URL slugs.</div>
+            </div>
+            {{/if}}
+
+        </div>
+
+        <!-- Additional Warnings list -->
+        <div style="margin-top:16px;">
+            <p style="font-size:12px; font-weight:700; color:#555; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px;">Additional Warnings</p>
+            <ul style="list-style:none; padding:0; margin:0; font-size:13px; color:#444;">
+                {{#unless client.onpage.has_custom_404}}
+                <li style="padding:5px 0; border-bottom:1px solid #eee;">&#x26A0;&#xFE0F; <strong>Custom 404 page missing</strong> — Improve user experience by adding a branded 404 page.</li>
+                {{/unless}}
+                {{#if (length client.onpage.noindex_pages)}}
+                <li style="padding:5px 0; border-bottom:1px solid #eee;">&#x26A0;&#xFE0F; <strong>{{length client.onpage.noindex_pages}} noindex page(s)</strong> — Review and remove noindex directives from pages that should rank.</li>
+                {{/if}}
+                {{#if (length client.onpage.canonical_missing_pages)}}
+                <li style="padding:5px 0; border-bottom:1px solid #eee;">&#x26A0;&#xFE0F; <strong>{{length client.onpage.canonical_missing_pages}} page(s) missing canonical tag</strong> — Add canonical tags to prevent duplicate content issues.</li>
+                {{/if}}
+                {{#if (length client.onpage.h1_multiple_pages)}}
+                <li style="padding:5px 0; border-bottom:1px solid #eee;">&#x26A0;&#xFE0F; <strong>{{length client.onpage.h1_multiple_pages}} page(s) with multiple H1 tags</strong> — Use only one H1 per page.</li>
+                {{/if}}
+                {{#unless client.onpage.has_schema}}
+                <li style="padding:5px 0; border-bottom:1px solid #eee;">&#x26A0;&#xFE0F; <strong>No schema markup found</strong> — Add structured data (LocalBusiness, FAQPage) to improve rich results.</li>
+                {{/unless}}
+            </ul>
+        </div>
+        {{/if}}
+
         <div class="page-footer">
             <div class="footer-logo-left">{{#if @root.business.logo}}<img src="{{@root.business.logo}}"
                     alt="Client Logo">{{/if}}</div>
@@ -801,6 +922,8 @@
                     <th>Keywords</th>
                     <th>Position</th>
                     <th>Volume</th>
+                    <th>Intent</th>
+                    <th>Opportunity</th>
                 </tr>
             </thead>
             <tbody>
@@ -809,6 +932,26 @@
                     <td>{{this.keyword}}</td>
                     <td>{{this.position}}</td>
                     <td>{{formatNum this.volume}}</td>
+                    <td>
+                        {{#if this.intent}}
+                        <span style="font-size:11px; padding:2px 7px; border-radius:10px; font-weight:600;
+                            {{#ifCond this.intent '==' 'Commercial'}}background:#fff3cd; color:#856404;
+                            {{else}}{{#ifCond this.intent '==' 'Transactional'}}background:#d4edda; color:#155724;
+                            {{else}}{{#ifCond this.intent '==' 'Navigational'}}background:#d1ecf1; color:#0c5460;
+                            {{else}}background:#f5f4f0; color:#555;
+                            {{/ifCond}}{{/ifCond}}{{/ifCond}}">{{this.intent}}</span>
+                        {{else}}—{{/if}}
+                    </td>
+                    <td>
+                        {{#if this.opportunity}}
+                        <span style="font-size:11px; padding:2px 7px; border-radius:10px; font-weight:600;
+                            {{#ifCond this.opportunity '==' 'Very High'}}background:#d4edda; color:#155724;
+                            {{else}}{{#ifCond this.opportunity '==' 'High'}}background:#d4edda; color:#155724;
+                            {{else}}{{#ifCond this.opportunity '==' 'Medium'}}background:#fff3cd; color:#856404;
+                            {{else}}background:#f5f4f0; color:#555;
+                            {{/ifCond}}{{/ifCond}}{{/ifCond}}">{{this.opportunity}}</span>
+                        {{else}}—{{/if}}
+                    </td>
                 </tr>
                 {{/each}}
             </tbody>
@@ -915,18 +1058,22 @@
             <tbody>
                 {{#each data.competitors}}
                 {{#ifCond this.domain '!=' ../business.website}}
+                {{#with (lookupInsight ../insights this.domain) as |ci|}}
                 <tr>
-                    <td><strong>{{this.business_name}}</strong></td>
-                    <td style="font-size:12px; line-height:2; color:#555;">
-                        - Add description line 1 here<br>
-                        - Add description line 2 here<br>
-                        - Add description line 3 here<br>
-                        - Add description line 4 here
+                    <td><strong>{{this.business_name}}</strong><br><span style="font-size:11px;color:#888;">{{this.domain}}</span></td>
+                    <td style="font-size:12px; line-height:1.8; color:#555;">
+                        {{#if ci}}
+                        {{ci.description}}<br>
+                        <span style="color:#888;">{{ci.offpage_insight}}</span>
+                        {{else}}
+                        SEO data not available for this competitor.
+                        {{/if}}
                     </td>
                     <td>{{this.organic_traffic_display}}</td>
                     <td>{{this.indexed_pages}}</td>
                     <td>{{this.seo_score}}/10</td>
                 </tr>
+                {{/with}}
                 {{/ifCond}}
                 {{/each}}
             </tbody>
@@ -959,18 +1106,22 @@
             <tbody>
                 {{#each data.competitors}}
                 {{#ifCond this.domain '==' ../business.website}}
+                {{#with (lookupInsight ../insights this.domain) as |ci|}}
                 <tr>
-                    <td><strong>{{this.business_name}}</strong></td>
-                    <td style="font-size:12px; line-height:2; color:#555;">
-                        - Add description line 1 here<br>
-                        - Add description line 2 here<br>
-                        - Add description line 3 here<br>
-                        - Add description line 4 here
+                    <td><strong>{{this.business_name}}</strong><br><span style="font-size:11px;color:#888;">{{this.domain}}</span></td>
+                    <td style="font-size:12px; line-height:1.8; color:#555;">
+                        {{#if ci}}
+                        {{ci.description}}<br>
+                        <span style="color:#888;">{{ci.offpage_insight}}</span>
+                        {{else}}
+                        SEO analysis in progress.
+                        {{/if}}
                     </td>
                     <td class="text-red">{{this.organic_traffic_display}}</td>
                     <td class="text-red">{{this.indexed_pages}}</td>
                     <td>{{this.seo_score}}/10</td>
                 </tr>
+                {{/with}}
                 {{/ifCond}}
                 {{/each}}
             </tbody>

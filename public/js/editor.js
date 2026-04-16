@@ -39,24 +39,106 @@ frame.onload = function () {
   buildSectionList();
   resizeFrame();
 
-  const observer = new MutationObserver(resizeFrame);
+  const observer = new MutationObserver(() => { resizeFrame(); buildSectionList(); });
   observer.observe(doc.body, { childList: true, subtree: true, characterData: true });
+
+  // Scroll sync — highlight active section in sidebar as user scrolls
+  const editorContainer = document.querySelector('.editor-container');
+  editorContainer.addEventListener('scroll', () => {
+    const pages = Array.from(doc.querySelectorAll('.page'));
+    const scrollTop = editorContainer.scrollTop + 60;
+    let activeIdx = 0;
+    pages.forEach((pg, i) => {
+      if (pg.offsetTop <= scrollTop) activeIdx = i;
+    });
+    document.querySelectorAll('.section-item').forEach((item, i) => {
+      item.classList.toggle('active', i === activeIdx);
+    });
+  });
 };
 
 function enableEditing(doc) {
+  // Remove previously injected editor styles to avoid duplicates on re-enable
+  const existing = doc.getElementById('__editor_styles__');
+  if (existing) existing.remove();
+
   // Inject styles
   const style = doc.createElement('style');
+  style.id = '__editor_styles__';
   style.textContent = `
-    [contenteditable]:focus { outline: 2px solid #000; outline-offset: 2px; border-radius: 2px; }
-    .editor-selected { outline: 2px solid #000 !important; outline-offset: 2px; }
-    .editor-hover { outline: 1px dashed rgba(0,0,0,0.2); outline-offset: 1px; }
+    [contenteditable]:focus {
+      outline: 2px solid #4f8ef7 !important;
+      outline-offset: 2px;
+      border-radius: 2px;
+      background: rgba(79,142,247,0.04) !important;
+    }
+    .editor-selected {
+      outline: 2px solid #4f8ef7 !important;
+      outline-offset: 2px;
+      background: rgba(79,142,247,0.04) !important;
+    }
+    [contenteditable]:hover:not(:focus):not(.editor-selected) {
+      outline: 1px dashed rgba(79,142,247,0.5) !important;
+      outline-offset: 1px;
+      cursor: text;
+    }
     img { cursor: pointer; transition: outline 0.15s; }
-    img:hover { outline: 2px dashed #000; }
-    img.editor-selected { outline: 3px solid #000; }
+    img:hover { outline: 2px dashed #4f8ef7; }
+    img.editor-selected { outline: 3px solid #4f8ef7; }
+
+    /* Page number badge */
     .page { position: relative; }
+    .__pg_badge__ {
+      position: absolute;
+      top: 10px; right: 12px;
+      background: rgba(0,0,0,0.12);
+      color: #999;
+      font-size: 10px;
+      font-family: sans-serif;
+      padding: 2px 7px;
+      border-radius: 8px;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: .5px;
+    }
+
+    /* Page separator line between pages */
+    .page + .page::before {
+      content: '';
+      display: block;
+      height: 0;
+      border-top: 3px dashed rgba(79,142,247,0.25);
+      margin: 0 -44px 28px -44px;
+    }
+
+    /* Edit hint tooltip */
+    .__edit_hint__ {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      color: #fff;
+      font-size: 13px;
+      font-family: sans-serif;
+      padding: 10px 20px;
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      animation: hintFade 4s ease forwards;
+    }
+    @keyframes hintFade {
+      0%   { opacity: 0; transform: translateX(-50%) translateY(8px); }
+      15%  { opacity: 1; transform: translateX(-50%) translateY(0); }
+      70%  { opacity: 1; }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+    }
+
     .free-move-handle {
       position: absolute; top: -8px; left: -8px;
-      width: 16px; height: 16px; background: #000; border-radius: 50%;
+      width: 16px; height: 16px; background: #4f8ef7; border-radius: 50%;
       cursor: move; z-index: 1000; display: none;
       border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
@@ -64,6 +146,29 @@ function enableEditing(doc) {
     .free-moving { position: absolute !important; z-index: 999; opacity: 0.9; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
   `;
   doc.head.appendChild(style);
+
+  // Inject page number badges
+  const pages = doc.querySelectorAll('.page');
+  const totalPages = pages.length;
+  pages.forEach((pg, idx) => {
+    // Remove stale badge if re-enabling
+    const old = pg.querySelector('.__pg_badge__');
+    if (old) old.remove();
+    const badge = doc.createElement('div');
+    badge.className = '__pg_badge__';
+    badge.textContent = `Page ${idx + 1} / ${totalPages}`;
+    pg.appendChild(badge);
+  });
+
+  // Show "click to edit" hint once
+  if (!doc.__hintShown__) {
+    doc.__hintShown__ = true;
+    const hint = doc.createElement('div');
+    hint.className = '__edit_hint__';
+    hint.textContent = '✏️  Click any text to edit — blue outline = editable';
+    doc.body.appendChild(hint);
+    setTimeout(() => hint.remove(), 5000);
+  }
 
   // Make text editable — walk every element and mark leaf text-bearing nodes
   const allEls = doc.querySelectorAll(
@@ -192,10 +297,15 @@ function buildSectionList() {
   const list = document.getElementById('sectionList');
   list.innerHTML = '';
 
+  // Update page count in header
+  const header = document.querySelector('.sidebar-header');
+  if (header) header.textContent = `Pages (${pages.length})`;
+
   pages.forEach((page, idx) => {
     const heading = page.querySelector('h1, h2, h3');
-    let name = heading ? heading.textContent.trim().substring(0, 25) : `Page ${idx + 1}`;
+    let name = heading ? heading.textContent.trim().replace(/Page \d+ \/ \d+/, '').trim().substring(0, 25) : `Page ${idx + 1}`;
     if (name.length > 25) name = name.substring(0, 22) + '...';
+    if (!name) name = `Page ${idx + 1}`;
 
     const item = document.createElement('div');
     item.className = 'section-item';
@@ -203,6 +313,7 @@ function buildSectionList() {
     item.dataset.index = idx;
     item.innerHTML = `
       <span class="drag-handle">&#9776;</span>
+      <span class="section-pg" style="font-size:10px;color:var(--text-muted);min-width:22px;">${idx + 1}</span>
       <span class="section-name">${name}</span>
       <div class="section-actions">
         <button class="section-action-btn" onclick="duplicateSection(${idx})" title="Duplicate">&#9901;</button>
@@ -212,7 +323,10 @@ function buildSectionList() {
 
     item.addEventListener('click', function (e) {
       if (e.target.closest('.section-action-btn')) return;
-      page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const editorContainer = document.querySelector('.editor-container');
+      const wrapperTop = document.querySelector('.iframe-wrapper').getBoundingClientRect().top;
+      const pageTop = page.getBoundingClientRect().top;
+      editorContainer.scrollBy({ top: pageTop - wrapperTop - 30, behavior: 'smooth' });
       document.querySelectorAll('.section-item').forEach((s) => s.classList.remove('active'));
       item.classList.add('active');
     });

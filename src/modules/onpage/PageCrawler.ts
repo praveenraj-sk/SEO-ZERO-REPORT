@@ -2,6 +2,7 @@ import { BrowserContext, Response as PwResponse } from 'playwright';
 import axios from 'axios';
 import { createModuleLogger } from '../../config/logger';
 import { OnPageResult } from '../../types';
+import { countUnminifiedAssets, getTextHtmlRatio } from './TechnicalChecks';
 
 const log = createModuleLogger('PageCrawler');
 
@@ -63,6 +64,8 @@ export interface CrawlOptions {
   schema_types: string[];
   has_schema: boolean;
   pages_crawled: number;
+  unminified_js_css_count: number;
+  low_text_html_pages: string[];
 }
 
 export async function crawlPages(
@@ -84,6 +87,8 @@ export async function crawlPages(
     schema_types: [],
     has_schema: false,
     pages_crawled: 0,
+    unminified_js_css_count: 0,
+    low_text_html_pages: [],
   };
 
   const page = await context.newPage();
@@ -256,6 +261,21 @@ export async function crawlPages(
             types.forEach(t => allSchemaTypes.add(t));
           } catch { continue; }
         }
+      }
+
+      // Text-to-HTML ratio check (only first 10 pages to keep crawl fast)
+      if (i < 10) {
+        try {
+          const ratio = await getTextHtmlRatio(page);
+          if (ratio < 10) result.low_text_html_pages.push(url);
+        } catch { /* ignore */ }
+      }
+
+      // Unminified JS/CSS — only check the first page to avoid slow-down
+      if (i === 0) {
+        try {
+          result.unminified_js_css_count = await countUnminifiedAssets(page);
+        } catch { /* ignore */ }
       }
 
       if ((i + 1) % 10 === 0 || i === 0) {

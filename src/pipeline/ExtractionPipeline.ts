@@ -5,7 +5,7 @@ import { cacheService } from '../services/CacheService';
 import { PipelineStep, SeoMetrics, WebVitalsResult, OnPageResult, SiteInfoResult, GbpResult } from '../types';
 
 import { PageIndexer } from '../modules/PageIndexer';
-import { SeoExtractor } from '../modules/SeoExtractor';
+import { SerpApiSeoExtractor } from '../modules/SerpApiSeoExtractor';
 import { WebVitals } from '../modules/WebVitals';
 import { OnPageAnalyzer } from '../modules/OnPageAnalyzer';
 import { PlatformDetector } from '../modules/PlatformDetector';
@@ -16,7 +16,7 @@ const log = createModuleLogger('Extraction');
 
 const STEPS: { id: string; label: string }[] = [
   { id: 'page-indexing', label: 'Counting Indexed Pages' },
-  { id: 'seo-extraction', label: 'Extracting SEO Metrics (Semrush)' },
+  { id: 'seo-extraction', label: 'Extracting SEO Rankings (SerpAPI)' },
   { id: 'web-vitals', label: 'Analyzing Core Web Vitals' },
   { id: 'onpage-analysis', label: 'On-Page SEO Analysis' },
   { id: 'platform-detection', label: 'Detecting Website Platforms' },
@@ -99,15 +99,15 @@ export class ExtractionPipeline {
       }
       this.emitStep('page-indexing', 'done', `${toIndex.length} extracted`);
 
-      // Step 2: SEO Extraction (Semrush)
+      // Step 2: SEO Extraction via SerpAPI (keyword rankings per domain)
       this.emitStep('seo-extraction', 'running');
       const toSeo: string[] = [];
       for (const d of this.domains) {
         if (await this.shouldExtract(d, () => cacheService.getSeoMetrics(d))) toSeo.push(d);
       }
       if (toSeo.length > 0) {
-        const extractor = new SeoExtractor(this.location, this.service);
-        const freshSeo = await extractor.extract(toSeo);
+        const extractor = new SerpApiSeoExtractor(this.service, this.location);
+        const freshSeo = await extractor.extractAll(toSeo);
         for (const entry of freshSeo) {
           await cacheService.setSeoMetrics(entry.domain, entry);
         }

@@ -7,12 +7,10 @@ dotenv.config();
 export const APP_NAME = 'SEO Zero';
 export const VERSION = '1.0.0';
 
-export const SERPAPI_KEY = process.env.SERPAPI_KEY || '';
+export const SERPAPI_KEY    = process.env.SERPAPI_KEY    || '';   // legacy — kept for fallback
+export const SERPER_API_KEY = process.env.SERPER_API_KEY || '';   // preferred: serper.dev (2500 free/month)
 export const PAGESPEED_API_KEY = process.env.PAGESPEED_API_KEY || '';
 export const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_PLACES_API_KEY || '';
-export const SEOSHOP_USERNAME = process.env.SEOSHOP_USERNAME || '';
-export const SEOSHOP_PASSWORD = process.env.SEOSHOP_PASSWORD || '';
-export const SEMRUSH_TIMEOUT_MINUTES = parseInt(process.env.SEMRUSH_TIMEOUT_MINUTES || '14');
 export const PORT = parseInt(process.env.PORT || '5000');
 
 export const BASE_DIR = path.resolve(__dirname, '../..');

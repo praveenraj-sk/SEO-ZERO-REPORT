@@ -8,7 +8,7 @@ import { BusinessData, PipelineStep, RawCompetitorEntry, SeoMetrics, WebVitalsRe
 import { cleanDomain } from '../utils/urlHelper';
 
 import { PageIndexer } from '../modules/PageIndexer';
-import { SeoExtractor } from '../modules/SeoExtractor';
+import { SerpApiSeoExtractor } from '../modules/SerpApiSeoExtractor';
 import { WebVitals } from '../modules/WebVitals';
 import { OnPageAnalyzer } from '../modules/OnPageAnalyzer';
 import { PlatformDetector } from '../modules/PlatformDetector';
@@ -142,8 +142,8 @@ export class PipelineOrchestrator {
       }
       let rawSeoData: SeoMetrics[] = [...cachedSeo];
       if (uncachedForSeo.length > 0) {
-        const extractor = new SeoExtractor(this.businessData.location, this.businessData.service);
-        const freshSeo = await extractor.extract(uncachedForSeo);
+        const extractor = new SerpApiSeoExtractor(this.businessData.service, this.businessData.location);
+        const freshSeo = await extractor.extractAll(uncachedForSeo);
         rawSeoData = [...rawSeoData, ...freshSeo];
         for (const entry of freshSeo) {
           await cacheService.setSeoMetrics(entry.domain, entry);

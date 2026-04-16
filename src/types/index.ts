@@ -27,6 +27,8 @@ export interface KeywordEntry {
   volume: string | number;
   position: number;
   relevance_score?: number;
+  intent?: 'Commercial' | 'Transactional' | 'Navigational' | 'Informational';
+  opportunity?: 'Very High' | 'High' | 'Medium' | 'Low';
 }
 
 export interface KeywordExtractionResult {
@@ -80,6 +82,11 @@ export interface OnPageResult {
   sitemap_url: string;
   has_robots_txt: boolean;
   robots_disallow_all: boolean;
+  // New technical issue fields
+  unminified_js_css_count: number;
+  low_text_html_pages: string[];
+  underscore_url_pages: string[];
+  health_score: number;
 }
 
 export interface GbpReviewDetail {
@@ -177,6 +184,7 @@ export interface ProcessedCompetitor {
   seo_score: number;
   seo_status: string;
   seo_plugin: string;
+  health_score: number;
 }
 
 export interface MarketBaseline {
